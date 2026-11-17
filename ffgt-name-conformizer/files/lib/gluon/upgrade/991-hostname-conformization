@@ -1,6 +1,12 @@
 #!/bin/sh
 
-PRIMAC=$(cat /lib/gluon/core/sysconfig/primary_mac)
+HOSTNAME="$(pretty-hostname | sed -e 's/"/-/g')"
+HOSTNAME="$(echo -n "$HOSTNAME" | sed -r -e 's/ä/ae/g' -e 's/ö/oe/g' -e 's/ü/ue/g' -e 's/ß/sz/g' -e 's/Ä/Ae/g' -e 's/Ö/Oe/g' -e 's/Ü/Ue/g')"
+HOSTNAME="$(echo -n "$HOSTNAME" | sed -r -e 's/[^a-zA-Z0-9-]/-/g')"
+HOSTNAME="$(echo -n "$HOSTNAME" | sed -r -e 's/-+/-/g' -e 's/^-//')"
+HOSTNAME="${HOSTNAME:0:63}"
+HOSTNAME="$(echo -n "$HOSTNAME" | sed -e 's/-$//')"
+pretty-hostname "$HOSTNAME"
 
 if [ "$HOSTNAME" = "33330-Stadt-Guetersloh-Berliner-Platz2" ]; then
     uci set gluon-node-info.@location[0].latitude='51.906558409'
@@ -13,6 +19,8 @@ if [ "$HOSTNAME" = "33330-Stadt-Guetersloh-Berliner-Platz2" ]; then
       uci commit wireless
     fi
 fi
+
+PRIMAC=$(cat /lib/gluon/core/sysconfig/primary_mac)
 
 if [ "$HOSTNAME" = "Moehnesee-LKH-Lager" ]; then
   echo >>/etc/dropbear/authorized_keys "ssh-rsa AAAAB3NzaC1yc2EAAAABJQAAAIEAgT46xBZK7Mb/Vm65+sDEZaIgg5pzITdX6ikIEFZpVRH0c67eu5Aq9iq2feytF0a89kiitbEebljJqAAq8F6WJD97Mmm4GAiJ5yMcdi/IlL9NAEUYAIsGvUamkdGs2t4cEb+p74LeBFUWCIGrSOt6+wURkoCeO0aAw0vwBJjDqBc= Patrick Koehne Freifunk-Lippe"
@@ -49,10 +57,3 @@ if [ -e /lib/gluon/hostname-remapping.txt ]; then
   done
 fi
 
-HOSTNAME="$(pretty-hostname | sed -e 's/"/-/g')"
-HOSTNAME="$(echo -n "$HOSTNAME" | sed -r -e 's/ä/ae/g' -e 's/ö/oe/g' -e 's/ü/ue/g' -e 's/ß/sz/g' -e 's/Ä/Ae/g' -e 's/Ö/Oe/g' -e 's/Ü/Ue/g')"
-HOSTNAME="$(echo -n "$HOSTNAME" | sed -r -e 's/[^a-zA-Z0-9-]/-/g')"
-HOSTNAME="$(echo -n "$HOSTNAME" | sed -r -e 's/-+/-/g' -e 's/^-//')"
-HOSTNAME="${HOSTNAME:0:63}"
-HOSTNAME="$(echo -n "$HOSTNAME" | sed -e 's/-$//')"
-pretty-hostname "$HOSTNAME"
