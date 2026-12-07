@@ -1,0 +1,31 @@
+#!/usr/bin/lua
+local mapped_email = require 'mapped_email'
+local contact_info = require 'ffgt.contact'
+local uci = require('simple-uci').cursor()
+
+local config = 'gluon-node-info'
+local changed = false
+uci:foreach(config, 'owner', function(owner)
+	local contact = owner.contact
+	if type(contact) ~= 'string' or contact == '' then return end
+
+	local address = contact:match('^%s*(.-)%s*$')
+	local alias = address
+	if not mapped_email.is_alias(address) then
+		-- Recover values produced by the old CLI for a slash in the local part.
+		address = mapped_email.decode(address)
+		if not contact_info.validate(address) then return end
+		alias = mapped_email.encode(address)
+		if not alias then
+			io.stderr:write('Could not map owner.contact. Please check the address in Config Mode.\n')
+			return
+		end
+	end
+	if alias ~= contact then
+		assert(uci:set(config, owner['.name'], 'contact', alias))
+		changed = true
+	end
+end)
+if changed then
+	assert(uci:commit(config))
+end

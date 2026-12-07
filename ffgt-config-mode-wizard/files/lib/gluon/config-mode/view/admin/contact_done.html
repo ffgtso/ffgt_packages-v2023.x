@@ -13,8 +13,7 @@ $Id$
 -%>
 <%
 local util = require 'gluon.util'
-local site = require 'gluon.site'
-local uci = require("simple-uci").cursor()
+local contact_info = require 'ffgt.contact'
 local io = io
 
 local function file_exists(name)
@@ -25,13 +24,9 @@ end
 <h2><%:Contact data set%></h2>
 
 <%
-local owner = uci:get_first("gluon-node-info", "owner")
-local contact = uci:get("gluon-node-info", owner, "contact")
-
 if contact then
-	local text = string.format('<a href="mailto:%s">%s</a>.<br><div></div></br>', contact, contact)
 %>
-    <p><%:The email address of this node's operator looks valid and is recorded as: %><%=text%></p>
+    <p><%:The email address of this node's operator looks valid and is recorded as: %><%=contact_info.link(contact)%>.</p>
     <p><%:To change it, go to Advanced settings/Contact.%></p>
 <%
 

@@ -103,6 +103,9 @@ msgstr ""
 msgid "Please enter a valid(!) email address, so we can contact you if something needs to be done about your node."
 msgstr ""
 
+msgid "This address cannot be mapped to a contact alias."
+msgstr ""
+
 msgid "By entering an email address here, you acknowledge that a) it's under your control and you have the legal authority to use it, b) we may contact you at that address to discuss issues regarding your node (like about mandatory firmware upgrade when autoupdating is disabled or malfunctioning, etc.), and c) that this data is transmitted unencrypted continiously within the mesh (as parts of statisics collection/uptime signalling)."
 msgstr ""
 

@@ -115,6 +115,9 @@ msgstr "Keine Kontaktadresse angegeben, bitte unter %s eintragen."
 msgid "Please enter a valid(!) email address, so we can contact you if something needs to be done about your node."
 msgstr "Bitte gib' hier eine gültige(!) eMail-Adresse an, damit wir Dich erreichen können, falls mit Deinem Knoten irgendetwas nicht stimmt."
 
+msgid "This address cannot be mapped to a contact alias."
+msgstr "Für diese Adresse läßt sich kein Kontaktalias unter contacts.4830.org bilden."
+
 msgid "By entering an email address here, you acknowledge that a) it's under your control and you have the legal authority to use it, b) we may contact you at that address to discuss issues regarding your node (like about mandatory firmware upgrade when autoupdating is disabled or malfunctioning, etc.), and c) that this data is transmitted unencrypted continiously within the mesh (as parts of statisics collection/uptime signalling)."
 msgstr "Mit der Angabe einer eMail-Adresse bestätigst Du, a) daß diese unter Deiner Kontrolle ist und Du rechtlich befugt bist, diese hierfür zu nutzen, b) daß wir Dich unter dieser Adresse zu technischen Aspekten bezüglich Deines Knotens anschreiben dürfen (z. B. bei erforderlichem Firmwareupdate, welches wegen deaktiviertem Autoupdater oder aus anderen Gründen nicht installiert wurde) sowie c) daß Du weißt, daß diese Daten unverschlüsselt periodisch im Maschennetzwerk – als Teil der statistischen/operativen Daten – übertragen werden. (DSGVO, yadda, yadda ...)"
 
